@@ -3,6 +3,9 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'hello-world-app'
     }
+    parameters {
+            choice(name: 'APP_MESSAGE', choices: ['Grupa-A', 'Grupa-B'], description: 'Komunikat aplikacji')
+}
     stages {
         stage('Checkout') {
             steps {
@@ -20,7 +23,7 @@ pipeline {
         stage('Run Docker Container') {
             steps {
                 script {
-                    docker.image("${env.DOCKER_IMAGE}:latest").run("-p 5000:5000")
+                    runCommand("docker run -d --name dim-python-demo -p 127.0.0.1:5010:5000 -e APP_MESSAGE=${params.APP_MESSAGE} ${env.DOCKER_IMAGE}")
                 }
             }
         }
